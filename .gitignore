@@ -18,3 +18,14 @@ node_modules/
 *.pem
 *.p12
 *.zip
+
+node_modules/
+.expo/
+.env
+.env.*
+*.backup*
+*.zip
+*.jks
+*.keystore
+*.pem
+*.p12

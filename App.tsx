@@ -214,7 +214,7 @@ function AmoriaApp() {
             })
             .eq('id',data.user.id);
 
-          if(profileError) throw profileError;
+          if(profileError) console.warn('Profile sync unavailable',profileError.code);
 
           setSigned(true);
           setModal(null);
@@ -223,7 +223,7 @@ function AmoriaApp() {
             : 'Xush kelibsiz, '+name+'!');
         } else {
           setModal(null);
-          notify('Emailingizga tasdiqlash xabari yuborildi. Emailni tekshiring.');
+          Alert.alert('Emailni tasdiqlang','Emailingizdagi tasdiqlash havolasini bosing, keyin AMORIA orqali kiring. Spam papkasini ham tekshiring.');
         }
       } else {
         const {data,error}=await supabase.auth.signInWithPassword({
@@ -239,7 +239,7 @@ function AmoriaApp() {
           .eq('id',data.user.id)
           .maybeSingle();
 
-        if(profileError) throw profileError;
+        if(profileError) console.warn('Profile read unavailable',profileError.code);
 
         setName(profile?.full_name || data.user.user_metadata?.full_name || '');
         setPhone(profile?.phone || data.user.user_metadata?.phone || '');
@@ -248,7 +248,7 @@ function AmoriaApp() {
         notify('AMORIA hisobingizga xush kelibsiz!');
       }
     } catch(error:any) {
-      notify(error.message || 'Xatolik yuz berdi. Qayta urinib ko‘ring.');
+      Alert.alert('Hisobga kirishda xatolik', error.message || 'Xatolik yuz berdi. Qayta urinib ko‘ring.');
     } finally {
       setAuthBusy(false);
     }
